@@ -18,7 +18,7 @@
             </div>
 @endsection
 @section('content')
-<div class="my-account-block md:py-20 py-10">
+
             <div class="container">
                 <div class="content-main lg:px-[60px] md:px-4 flex gap-y-8 max-md:flex-col w-full">
                     <div class="left md:w-1/3 w-full xl:pr-[3.125rem] lg:pr-[28px] md:pr-[16px]">
@@ -30,7 +30,7 @@
                                     <span class="ph ph-package text-xl"></span>
                                     <strong class="heading6">History Orders</strong>
                                 </a>
-                                <a href="#!" class="category-item flex items-center gap-3 w-full px-5 py-4 rounded-lg cursor-pointer duration-300 hover:bg-white mt-1.5" data-item="address">
+                                <a href="/myaddress" class="category-item flex items-center gap-3 w-full px-5 py-4 rounded-lg cursor-pointer duration-300 hover:bg-white mt-1.5" data-item="address">
                                     <span class="ph ph-tag text-xl"></span>
                                     <strong class="heading6">My Address</strong>
                                 </a>
@@ -45,80 +45,15 @@
                             </div>
                         </div>
                     </div>
-                    <div class="text-content w-full p-7 border border-line rounded-xl" data-item="address">
-                        <form id="address-form">
-                            <button type="button" class="tab_btn flex items-center justify-between w-full pb-1.5 border-b border-line active" data-item="billing">
-                                <strong class="heading6">Billing Address</strong>
-                                <span class="ph ph-caret-down text-2xl ic_down duration-300"></span>
-                            </button>
-                            <div class="form_address active" data-item="billing">
-                                <div class="grid sm:grid-cols-2 gap-4 gap-y-5 mt-5">
-                                    <!-- First Name -->
-                                    <div class="first-name">
-                                        <label for="billingFirstName" class="caption1 capitalize">First Name <span class="text-red">*</span></label>
-                                        <input class="border-line mt-2 px-4 py-3 w-full rounded-lg" id="billingFirstName" type="text" required />
-                                    </div>
-
-                                    <!-- Last Name -->
-                                    <div class="last-name">
-                                        <label for="billingLastName" class="caption1 capitalize">Last Name <span class="text-red">*</span></label>
-                                        <input class="border-line mt-2 px-4 py-3 w-full rounded-lg" id="billingLastName" type="text" required />
-                                    </div>
-
-                                    <!-- Note -->
-                                    <div class="note">
-                                        <label for="billingNote" class="caption1 capitalize">Note (optional)</label>
-                                        <input class="border-line mt-2 px-4 py-3 w-full rounded-lg" id="billingNote" type="text" />
-                                    </div>
-
-                                    <!-- Province -->
-                                    <div class="province">
-                                        <label for="billingProvince" class="caption1 capitalize">Province / Provinsi <span class="text-red">*</span></label>
-                                        <input class="border-line mt-2 px-4 py-3 w-full rounded-lg" id="billingProvince" type="text" required />
-                                    </div>
-
-                                    <!-- Street Address -->
-                                    <div class="street">
-                                        <label for="billingStreet" class="caption1 capitalize">Street Address <span class="text-red">*</span></label>
-                                        <input class="border-line mt-2 px-4 py-3 w-full rounded-lg" id="billingStreet" type="text" required />
-                                    </div>
-
-                                    <!-- City -->
-                                    <div class="city">
-                                        <label for="billingCity" class="caption1 capitalize">Town / Kota <span class="text-red">*</span></label>
-                                        <input class="border-line mt-2 px-4 py-3 w-full rounded-lg" id="billingCity" type="text" required />
-                                    </div>
-
-                                    <!-- Subdistrict -->
-                                    <div class="subdistrict">
-                                        <label for="billingSubdistrict" class="caption1 capitalize">Subdistrict / Kecamatan <span class="text-red">*</span></label>
-                                        <input class="border-line mt-2 px-4 py-3 w-full rounded-lg" id="billingSubdistrict" type="text" required />
-                                    </div>
-
-                                    <!-- Postcode -->
-                                    <div class="postcode">
-                                        <label for="billingZip" class="caption1 capitalize">Postcode <span class="text-red">*</span></label>
-                                        <input class="border-line mt-2 px-4 py-3 w-full rounded-lg" id="billingZip" type="text" required />
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Submit Button -->
-                            <button type="submit" class="btn btn-primary w-full mt-4">Add Address</button>
-                        </form>
-                    </div>
-
-
-
-                        </div>
+                </div>
                     <div class="right list-filter md:w-2/3 w-full pl-2.5">
                         <div class="filter-item text-content w-full active" data-item="dashboard">
                             <div class="overview grid sm:grid-cols-3 gap-5">
                             </div>
                         </div>
-                        <div class="filter-item tab_order text-content overflow-hidden w-full p-7 border border-line rounded-xl" data-item="orders">
-                            <h6 class="heading6">Your Orders</h6>
-                            <div class="w-full overflow-x-auto">
+                        {{-- <div class="filter-item tab_order text-content overflow-hidden w-full p-7 border border-line rounded-xl" data-item="orders">
+                            <h6 class="heading6">Your Orders</h6> --}}
+                            {{-- <div class="w-full overflow-x-auto">
                                 <div class="menu-tab relative grid grid-cols-5 max-lg:w-[500px] max-md:max-w-max border-b border-line mt-3">
                                     <div class="indicator absolute bottom-0 w-1/5 h-0.5 bg-black duration-500"></div>
                                     <button class="tab-item relative px-3 py-2.5 text-button text-secondary text-center duration-300 hover:text-black active">all</button>
@@ -127,8 +62,8 @@
                                     <button class="tab-item relative px-3 py-2.5 text-button text-secondary text-center duration-300 hover:text-black">completed</button>
                                     <button class="tab-item relative px-3 py-2.5 text-button text-secondary text-center duration-300 hover:text-black">canceled</button>
                                 </div>
-                            </div>
-                            <div class="list_order">
+                            </div> --}}
+                            {{-- <div class="list_order">
                                 <div class="order_item mt-5 border border-line rounded-lg box-shadow-xs">
                                     <div class="flex flex-wrap items-center justify-between gap-4 p-5 border-b border-line">
                                         <div class="flex items-center gap-2">
@@ -177,8 +112,8 @@
                                             </a>
                                 </div>
                             </div>
-                        </div>
-                        <div class="filter-item tab_address text-content w-full p-7 border border-line rounded-xl" data-item="address">
+                        </div> --}}
+                        {{-- <div class="filter-item tab_address text-content w-full p-7 border border-line rounded-xl" data-item="address">
                             <form>
                                 <button type="button" class="tab_btn flex items-center justify-between w-full pb-1.5 border-b border-line active" data-item="billing">
                                     <strong class="heading6">Billing address</strong>
@@ -232,8 +167,8 @@
                                     <button type="submit" class="button-main bg-black">Update Address</button>
                                 </div>
                             </form>
-                        </div>
-                        <div class="filter-item text-content w-full p-7 border border-line rounded-xl" data-item="setting">
+                        </div> --}}
+                        {{-- <div class="filter-item text-content w-full p-7 border border-line rounded-xl" data-item="setting">
                             <form>
                                 <div class="heading5 pb-4">Information</div>
                                 <div class="upload_image col-span-full">
@@ -304,7 +239,7 @@
                                     <button class="button-main">Save Change</button>
                                 </div>
                             </form>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
             </div>

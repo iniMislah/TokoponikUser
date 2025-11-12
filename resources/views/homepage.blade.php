@@ -14,23 +14,24 @@
                                 <div class="heading1 md:mt-5 mt-2"></div>
 
                             </div>
-                            <div class="sub-img absolute xl:w-[33%] sm:w-[38%] w-[60%] xl:right-[100px] sm:right-[20px] -right-5 bottom-0">
-                                <img src="./assets/images/slider/bg9-1.png" alt="bg9-1" class="w-full" />
+                            <div class="sub-img absolute xl:w-[1000%] sm:w-[1000%] w-[100%] xl:right-[500px] sm:right-[50px] -right-5 bottom-0">
+                                <img src="./assets/images/gambarr.jpg" alt="bg9-1" class="w-full" />
                             </div>
                         </div>
                     </div>
-                    <div class="swiper-slide">
-                        <div class="slider-item h-full w-full flex items-center bg-[#F2E9E9] relative">
+                     <div class="swiper-slide">
+                        <div class="slider-item h-full w-full flex items-center bg-surface relative">
                             <div class="text-content md:pl-16 pl-5 basis-1/2">
                                 <div class="text-sub-display"></div>
                                 <div class="heading1 md:mt-5 mt-2"></div>
 
                             </div>
-                            <div class="sub-img absolute xl:w-[35%] sm:w-[40%] w-[62%] xl:right-[80px] sm:right-[20px] -right-5 bottom-0">
-                                <img src="./assets/images/slider/bg9-2.png" alt="bg9-2" class="w-full" />
+                            <div class="sub-img absolute xl:w-[1000%] sm:w-[1000%] w-[100%] xl:right-[500px] sm:right-[50px] -right-5 bottom-0">
+                                <img src="./assets/images/kendala.jpg" alt="bg9-1" class="w-full" />
                             </div>
                         </div>
                     </div>
+
                     <div class="swiper-slide">
                         <div class="slider-item h-full w-full flex items-center bg-[#E4EADD] relative">
                             <div class="text-content md:pl-16 pl-5 basis-1/2">
@@ -38,8 +39,8 @@
                                 <div class="heading1 md:mt-5 mt-2"></div>
 
                             </div>
-                            <div class="sub-img absolute xl:w-[29%] sm:w-[33%] w-[46%] xl:right-[80px] sm:right-[20px] -right-3 bottom-0">
-                                <img src="./assets/images/slider/bg9-3.png" alt="bg9-3" class="w-full" />
+                            <div class="sub-img absolute xl:w-[1000%] sm:w-[1000%] w-[100%] xl:right-[500px] sm:right-[50px] -right-5 bottom-0">
+                                <img src="./assets/images/rumah.jpg" alt="bg9-1" class="w-full" />
                             </div>
                         </div>
                     </div>
@@ -85,7 +86,7 @@
  async function fetchHomepageProducts() {
     try {
         var token = localStorage.getItem("token");
-        const response = await fetch('https://restapi-tokoponik-aqfsagdnfph3cgd8.australiaeast-01.azurewebsites.net/api/products', {
+        const response = await fetch('http://127.0.0.1:8000/api/products', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`,
@@ -115,8 +116,9 @@ function renderHomepageProducts(products) {
     let wishlistIds = wishlist.map(item => item.id);
 
     products.forEach(product => {
-        // Gunakan operator OR untuk memberikan fallback image jika gambar tidak tersedia
-        const imageUrl = product.image || product.image_url || '/assets/images';
+        // Ambil URL gambar dari product_pics atau gunakan fallback
+        const imageUrl = (product.product_pics.length > 0 ? product.product_pics[0].path : '/assets/images/default.png');
+        const formattedPrice = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(product.price);
 
         const productItem = `
         <a href="/homepage/${product.id}" style="width:300px" class="product-item" data-item="1">
@@ -135,14 +137,14 @@ function renderHomepageProducts(products) {
                         <img class="w-full h-full object-cover duration-700"
                              src="${imageUrl}"
                              alt="${product.name}"
-                             />
+                             onerror="this.onerror=null; this.src='/assets/images/default.png';">
                     </div>
                 </div>
                 <div class="product-infor mt-4 lg:mb-7">
                     <div class="product-name text-title duration-300">${product.name}</div>
                     <div class="product-description text-secondary2">${product.description}</div>
                     <div class="product-price-block flex items-center gap-2 flex-wrap mt-1 duration-300 relative z-[1]">
-                        <div class="product-price text-title">Rp. ${parseFloat(product.price).toLocaleString('id-ID')}</div>
+                        <div class="product-price text-title">${formattedPrice}</div>
                     </div>
                 </div>
             </div>
@@ -154,12 +156,11 @@ function renderHomepageProducts(products) {
 
     fetchHomepageProducts();
 </script>
-<script
-// Tambahkan fungsi fetch berita
+<script>
 async function fetchNews() {
     try {
-        var token = localStorage.getItem("token");
-        const response = await fetch('https://restapi-tokoponik-aqfsagdnfph3cgd8.australiaeast-01.azurewebsites.net/api/news', {
+        const token = localStorage.getItem("token"); // Ambil token dari localStorage
+        const response = await fetch('http://127.0.0.1:8000/api/news', {
             method: 'GET',
             headers: {
                 'Authorization': `Bearer ${token}`,
@@ -167,48 +168,59 @@ async function fetchNews() {
             }
         });
 
-        const result = await response.json();
-        console.log("News API Response:", result); // Untuk debugging
+        alert('adaaa')
 
+        const result = await response.json();
+        console.log("News API Response:", result); // Debugging seluruh respons API
+
+        // Pastikan respons API valid
         if (result.status === 200 && Array.isArray(result.data)) {
             renderNews(result.data);
         } else {
-            console.error("Failed to fetch news data.");
+            console.error("Failed to fetch news data:", result.message || "Unknown error");
         }
     } catch (error) {
         console.error("Error fetching news:", error);
     }
 }
 
-// Fungsi untuk render berita
+// Fungsi untuk menampilkan berita
 function renderNews(newsItems) {
     const newsContainer = document.getElementById('news-container');
-    newsContainer.innerHTML = '';
+    newsContainer.innerHTML = ''; // Hapus konten sebelumnya
+
+    console.log("News Items:", newsItems); // Debugging data awal
 
     newsItems.forEach(news => {
-        const imageUrl = news.image || news.image_url || '/assets/images/slider/bg9-1.png';
+        // Periksa apakah data blog_pics valid
+        const blogPics = (news && news.blog_pics && Array.isArray(news.blog_pics)) ? news.blog_pics : [];
+        const imageUrl = (blogPics.length > 0 && blogPics[0].pic_path)
+            ? blogPics[0].pic_path
+            : '/assets/images/default.png';
 
+
+        console.log("News:", news); // Debug setiap item berita
+        console.log("Blog Pics:", blogPics); // Debug array gambar
+        console.log("Image URL:", imageUrl); // Debug URL gambar
+
+        // Buat HTML untuk setiap item berita
         const newsItem = `
             <div class="news-item flex flex-col bg-white rounded-lg shadow-md overflow-hidden">
                 <img src="${imageUrl}"
-                     alt="${news.title}"
+                     alt="${news.title || 'News Image'}"
                      class="w-full h-[200px] object-cover"
-                     onerror="this.onerror=null; this.src='/assets/images/slider/bg9-1.png';">
+                     onerror="this.onerror=null; this.src='/assets/images/slider/bg9-1.png';"> <!-- Fallback gambar -->
                 <div class="p-4 flex flex-col justify-between h-full">
-                    <h3 class="text-lg font-semibold text-title truncate">${news.title}</h3>
-                    <p class="mt-2 text-secondary2 text-sm">${news.description || news.content}</p>
+                    <h3 class="text-lg font-semibold text-title truncate">${news.title || 'Untitled'}</h3>
+                    <p class="mt-2 text-secondary2 text-sm">${news.description || 'No description available.'}</p>
                     <a href="/news/${news.id}" class="mt-auto text-button-primary text-sm font-semibold">Read More</a>
                 </div>
             </div>
         `;
 
+        // Tambahkan item ke dalam container
         newsContainer.innerHTML += newsItem;
     });
 }
-
-// Panggil fungsi fetch saat halaman dimuat
-document.addEventListener('DOMContentLoaded', function() {
-    fetchNews();
-});
 </script>
 @endsection

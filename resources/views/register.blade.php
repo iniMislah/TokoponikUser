@@ -76,7 +76,7 @@
         };
 
         $.ajax({
-            url: "/api/register", // Use a relative URL if the API is on the same domain
+            url: "http://127.0.0.1:8000/api/register", // Use a relative URL if the API is on the same domain
             type: "POST",
             contentType: "application/json",
             data: JSON.stringify(data),

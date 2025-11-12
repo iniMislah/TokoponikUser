@@ -29,7 +29,7 @@
 <div class="login-block md:py-20 py-10">
         <div class="container">
             <div class="content-main flex gap-y-8 max-md:flex-col">
-                <div class="left md:w-1/2 w-full lg:pr-[60px] md:pr-[40px] md:border-r border-line">
+                <div class="left md:w-1/2 w-full lg:pr-[70px] md:pr-[40px] md:border-r border-line">
                     <div class="heading4">Login</div>
                     <form id="loginForm" class="md:mt-7 mt-4">
                         <div class="email">
@@ -81,7 +81,7 @@
                 const password = $('#password').val();
 
                 $.ajax({
-                    url: 'https://restapi-tokoponik-aqfsagdnfph3cgd8.australiaeast-01.azurewebsites.net/api/login',
+                    url: 'http://127.0.0.1:8000/api/login',
                     method: 'POST',
                     contentType: 'application/json',
                     data: JSON.stringify({

@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <div class="">
                             <div class="name text-button">${item.name}</div>
                             <div class="flex items-center gap-2 mt-2">
-                                <div class="product-price text-title">$${item.price}</div>
+                                <div class="product-price text-title">${item.price}</div>
                             </div>
                         </div>
                     </div>
@@ -212,23 +212,28 @@ const listBlog = document.querySelector(".list-blog");
 // Function to fetch blogs and render them in the DOM
 async function fetchBlogs() {
     try {
-        const token = localStorage.getItem("token"); // Ambil token dari localStorage (atau sesuaikan)
+        const token = localStorage.getItem("token");
 
-        const response = await fetch("https://restapi-tokoponik-aqfsagdnfph3cgd8.australiaeast-01.azurewebsites.net/api/auth/blogs", {
+        const apiUrl = "http://127.0.0.1:8000/api/auth/blogs";
+
+        const response = await fetch(apiUrl, {
             method: "GET",
             headers: {
-                "Authorization": `Bearer ${token}`, // Pastikan token benar
+                "Authorization": `Bearer ${token}`,
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-
-            }
+            },
         });
 
-        // Cek jika ada masalah dengan respons server
-        if (!response.ok) throw new Error("Failed to fetch blogs");
+        if (!response.ok) throw new Error(`Failed to fetch blogs. Status: ${response.status}`);
 
         const data = await response.json();
-        renderBlogs(data.data); // Asumsi data blog ada di data.data
+
+        if (Array.isArray(data.data)) {
+            renderBlogs(data.data);
+        } else {
+            throw new Error("Unexpected data format.");
+        }
     } catch (error) {
         console.error("Error fetching blogs:", error);
         listBlog.innerHTML = `<p class="error-message">Gagal memuat blog. Silakan coba lagi nanti.</p>`;
@@ -237,55 +242,46 @@ async function fetchBlogs() {
 
 // Function to render blogs in the HTML grid
 function renderBlogs(blogs) {
+    if (!listBlog) {
+        console.error("Element listBlog tidak ditemukan di DOM.");
+        return;
+    }
+
     listBlog.innerHTML = ""; // Bersihkan blog yang ada
 
-    // Periksa apakah ada blog untuk dirender
     if (blogs.length === 0) {
         listBlog.innerHTML = `<p class="no-blogs-message">Tidak ada blog yang tersedia.</p>`;
         return;
     }
+
     blogs.forEach((blog) => {
         const blogItem = document.createElement("div");
         blogItem.classList.add("blog-item");
 
-        // Membuat anchor link untuk setiap item blog
         const blogLink = document.createElement("a");
-        blogLink.href = `/blog/${blog.id}`;  // Mengarahkan ke halaman detail blog menggunakan ID
-        blogLink.classList.add("blog-link");  // Menambahkan kelas untuk styling jika diperlukan
+        blogLink.href = `/blog/${blog.id}`;
+        blogLink.classList.add("blog-link");
 
+        // Menggunakan blog_pics[0].pic_path untuk gambar
         blogLink.innerHTML = `
             <div class="blog-thumb">
-                <img src="${blog.blog_pics && blog.blog_pics.length ? blog.blog_pics[0].url : 'default-image.jpg'}"
+                <img src="${blog.blog_pics && blog.blog_pics.length ? blog.blog_pics[0].pic_path : 'default-image.jpg'}"
                      alt="${blog.title}" class="w-full h-auto rounded-lg">
             </div>
             <div class="blog-content mt-4">
                 <h2 class="text-title">${blog.title}</h2>
-                <p class="text-description">${blog.description}</p>
+                <p class="text-description">${blog.description}</p> <!-- Deskripsi yang dibatasi dengan CSS -->
                 <span class="text-date">${new Date(blog.created_at).toLocaleDateString()}</span>
             </div>
         `;
 
-        // Membungkus elemen blog dengan anchor link
         blogItem.appendChild(blogLink);
-
-        // Menambahkan item blog ke listBlog
         listBlog.appendChild(blogItem);
     });
-
 }
 
 // Panggil fungsi fetchBlogs ketika halaman dimuat
 document.addEventListener("DOMContentLoaded", fetchBlogs);
-
-
-
-
-
-
-
-
-
-
 
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -327,12 +323,15 @@ document.addEventListener('DOMContentLoaded', function() {
             cartItem.classList.add("cart-item");
             cartItem.setAttribute("data-id", item.id);
 
+            // Check if image URL exists, if not use fallback image
+            const imageUrl = item.imageUrl || "/assets/images/default.png";
+
             cartItem.innerHTML = `
                 <div class="cart-item-info">
-                    <img src="${item.imageUrl}" alt="${item.name}" />
+                    <img src="${imageUrl}" alt="${item.name}" />
                     <div class="cart-item-details">
                         <p class="cart-item-name">${item.name}</p>
-                        <p class="cart-item-price">$${item.price}</p>
+                        <p class="cart-item-price">Rp.${item.price}</p>
                     </div>
                 </div>
                 <div class="cart-item-quantity">
@@ -341,7 +340,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <button class="increase-btn">+</button>
                 </div>
                 <div class="cart-item-total">
-                    <p class="cart-item-total-price">$${(item.price * item.quantity).toFixed(2)}</p>
+                    <p class="cart-item-total-price">Rp.${(item.price * item.quantity).toFixed(2)}</p>
                 </div>
                 <button class="remove-btn">Remove</button>
             `;
@@ -397,5 +396,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize the cart display
     handleItemModalCart();
 });
+
+
 
 

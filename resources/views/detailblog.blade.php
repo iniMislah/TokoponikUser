@@ -82,7 +82,7 @@
         var token = localStorage.getItem("token");
 
 
-        fetch('https://restapi-tokoponik-aqfsagdnfph3cgd8.australiaeast-01.azurewebsites.net/api/auth/blogs/' + @json($id), {
+        fetch('http://127.0.0.1:8000/api/auth/blogs/' + @json($id), {
                 method: 'GET',
                 headers: {
                     'Authorization': `Bearer ${token}`,

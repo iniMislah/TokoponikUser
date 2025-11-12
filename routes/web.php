@@ -94,3 +94,16 @@ Route::get('/productdetail', function () {
 
 
 });
+
+Route::get('/myaddress', function () {
+    return view('myaddress');
+
+
+
+});
+Route::get('/addproof', function () {
+    return view('addproof');
+
+
+
+});

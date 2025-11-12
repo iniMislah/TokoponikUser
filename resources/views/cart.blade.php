@@ -73,41 +73,54 @@
 @section('js')
 <script>
     // Fetch and display the cart items from localStorage
-    function displayCartItems() {
-        const cart = JSON.parse(localStorage.getItem('cart')) || [];
-        const cartItemsContainer = document.getElementById('cart-items');
-        let subtotal = 0;
+    function formatRupiah(amount) {
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0,  // Menghilangkan desimal
+        maximumFractionDigits: 0   // Menghilangkan desimal
+    }).format(amount);
+}
 
-        cartItemsContainer.innerHTML = '';
+function displayCartItems() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartItemsContainer = document.getElementById('cart-items');
+    let subtotal = 0;
 
-        cart.forEach(item => {
-            subtotal += item.price * item.quantity;
-            const itemElement = document.createElement('div');
-            itemElement.classList.add('cart-item');
-            itemElement.innerHTML = `
-                <div class="flex justify-between items-center">
-                    <div class="w-1/2">${item.name}</div>
-                    <div class="w-1/12">Rp${item.price}</div>
-                    <div class="w-1/6 flex items-center justify-between">
-                        <button class="decrease-btn" data-id="${item.id}">-</button>
-                        <span>${item.quantity}</span>
-                        <button class="increase-btn" data-id="${item.id}">+</button>
-                    </div>
-                    <div class="w-1/6">Rp${(item.price * item.quantity).toFixed(2)}</div>
-                    <div class="w-1/6">
-                        <button class="remove-btn" data-id="${item.id}">Remove</button>
-                    </div>
+    cartItemsContainer.innerHTML = '';
+
+    cart.forEach(item => {
+        subtotal += item.price * item.quantity;
+
+        const itemElement = document.createElement('div');
+        itemElement.classList.add('cart-item');
+        itemElement.innerHTML = `
+            <div class="flex justify-between items-center">
+                <div class="w-1/2">${item.name}</div>
+                <div class="w-1/12">${formatRupiah(item.price)}</div>
+                <div class="w-1/6 flex items-center justify-between">
+                    <button class="decrease-btn" data-id="${item.id}"></button>
+                    <span>${item.quantity}</span>
+                    <button class="increase-btn" data-id="${item.id}"></button>
                 </div>
-            `;
-            cartItemsContainer.appendChild(itemElement);
-        });
+                <div class="w-1/6">${formatRupiah(item.price * item.quantity)}</div>
+                <div class="w-1/6">
+                    <button class="remove-btn" data-id="${item.id}">Remove</button>
+                </div>
+            </div>
+        `;
+        cartItemsContainer.appendChild(itemElement);
+    });
 
-        // Update subtotal and total
-        document.getElementById('subtotal').innerText = subtotal.toFixed(2);
-        const shippingCost = document.querySelector('input[name="ship"]:checked') ? parseFloat(document.querySelector('input[name="ship"]:checked').value) : 0;
-        const total = subtotal + shippingCost;
-        document.getElementById('total-price').innerText = total.toFixed(2);
-    }
+    // Update subtotal and total
+    document.getElementById('subtotal').innerText = formatRupiah(subtotal);
+
+    const shippingCost = document.querySelector('input[name="ship"]:checked') ? parseFloat(document.querySelector('input[name="ship"]:checked').value) : 0;
+    const total = subtotal + shippingCost;
+
+    document.getElementById('total-price').innerText = formatRupiah(total);
+}
+
 
     // Handle quantity increase, decrease, and remove product
     document.getElementById('cart-items').addEventListener('click', (event) => {

@@ -31,37 +31,39 @@
 <script src="{{ url('assets/js/main.js') }}"></script>
 
 <script>
-    async function fetchDetailProduct() {
-        try {
-            const token = localStorage.getItem("token");
-            const response = await fetch('https://restapi-tokoponik-aqfsagdnfph3cgd8.australiaeast-01.azurewebsites.net/api/products/' + @json($id), {
-                method: 'GET',
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                    'Content-Type': 'application/json'
-                }
+async function fetchDetailProduct() {
+    try {
+        const token = localStorage.getItem("token");
+        const response = await fetch('http://127.0.0.1:8000/api/products/' + @json($id), {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        const result = await response.json();
+
+        if (result.status === 200) {
+            // Ensure the product has images, and get the first one
+            const productImage = result.data.product_pics && result.data.product_pics.length > 0
+                ? result.data.product_pics[0].path
+                : '{{ url("assets/images/product/placeholder.png") }}'; // Fallback image if no product image is available
+
+            // Set the product image
+            document.getElementById('product-img').src = productImage;
+
+            // Handle image error (if the image fails to load)
+            document.getElementById('product-img').addEventListener('error', () => {
+                document.getElementById('product-img').src = '{{ url("assets/images/product/placeholder.png") }}';
             });
-
-            const result = await response.json();
-
-            if (result.status === 200) {
-                // Update image source
-                const productImage = result.data.image_url
-                    ? `https://restapi-tokoponik-aqfsagdnfph3cgd8.australiaeast-01.azurewebsites.net/api/products${result.data.image_url}`
-                    : '{{ url("assets/images/product/placeholder.png") }}';
-                document.getElementById('product-img').src = productImage;
-
-                // Handle image error
-                document.getElementById('product-img').addEventListener('error', () => {
-                    document.getElementById('product-img').src = '{{ url("assets/images/product/placeholder.png") }}';
-                });
 
                 // Update product details
                 document.getElementById('product-detail').innerHTML = `
                     <div class="product-item product-infor md:w-1/8 w-full lg:pl-[20px] md:pl-4">
                         <div class="flex justify-between">
                             <div>
-                                <div class="product-type caption2 text-secondary font-semibold uppercase">fashion</div>
+                                <div class="product-type caption2 text-secondary font-semibold uppercase">${result.data.type}</div>
                                 <div class="product-name heading4 mt-1">${result.data.name}</div>
                             </div>
                         </div>
@@ -96,7 +98,7 @@
                         </div>
                     </div>`;
 
-                // Quantity adjustment logic
+                      // Quantity adjustment logic
                 let quantity = 1;
                 document.getElementById('increase').addEventListener('click', () => {
                     quantity++;
@@ -119,6 +121,7 @@
                         price: result.data.price,
                         quantity: quantity,
                     };
+
 
                     const existingProduct = cart.find(item => item.id === product.id);
                     if (existingProduct) {

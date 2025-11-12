@@ -31,16 +31,17 @@
                                 <div class="text-button text-white whitespace-nowrap" id="selected-category">All Categories</div>
                                 <i class="ph ph-caret-down text-white"></i>
                             </div>
+                            <!-- Sub Menu Categories -->
                             <div id="sub-menu-category"
                                 class="sub-menu-category hidden absolute top-[44px] left-0 right-0 px-4 py-3 h-max bg-white rounded-b-2xl">
                                 <div class="item block">
-                                    <a href="#" onclick="selectCategory('Seed')">Seed</a>
+                                    <a href="#" onclick="selectCategory('seed')">Seeds</a>
                                 </div>
                                 <div class="item block">
-                                    <a href="#" onclick="selectCategory('Tools')">Tools</a>
+                                    <a href="#" onclick="selectCategory('tools')">Tools</a>
                                 </div>
                                 <div class="item block">
-                                    <a href="#" onclick="selectCategory('Vegetables')">Vegetables</a>
+                                    <a href="#" onclick="selectCategory('vegetable')">Vegetables</a>
                                 </div>
                             </div>
                         </div>
@@ -51,6 +52,12 @@
                                 onclick="searchProducts()">Search</button>
                         </div>
                     </div>
+
+                    <!-- Product List -->
+                    <div id="product-list" class="product-list grid grid-cols-3 gap-4 mt-5">
+                        <!-- Produk akan ditampilkan di sini -->
+                    </div>
+
                     <div class="right flex gap-12 z-[1]">
                         <div class="list-action flex items-center gap-4">
                             <div class="user-icon flex items-center justify-center cursor-pointer">
@@ -1131,114 +1138,43 @@
 
     @yield('content')
 
-
-
     <div id="footer" class="footer">
         <div class="footer-main bg-surface">
             <div class="container">
-                <div class="content-footer md:py-[60px] py-10 flex justify-between flex-wrap gap-y-8">
-                    <div class="company-infor basis-1/4 max-lg:basis-full pr-7">
-                        <a href="index.html" class="logo inline-block">
-                            <div class="heading3 w-fit"><img src="./assets/images/logo.png" width="70%" alt="" srcset=""></div>
-                        </a>
-                        <div class="flex gap-3 mt-3">
-                        </div>
+                <div class="content-footer md:py-[60px] py-10 flex justify-center items-center flex-wrap gap-y-8">
+                    <!-- Company Information -->
+                    <div class="company-infor text-center">
+                      <a  class="logo inline-block">
+                        <div class="heading3 w-fit mx-auto">
+                            <img src="./assets/images/logo.png" alt="Company Logo" style="width: 400px; height: auto;" />
+                          </div>
+
+                      </a>
                     </div>
-                    <div class="right-content flex flex-wrap gap-y-8 basis-3/4 max-lg:basis-full">
-                        <div class="list-nav flex justify-between basis-2/3 max-md:basis-full gap-4">
-                            <div class="item flex flex-col basis-1/3">
-                                <div class="text-button-uppercase pb-3">Infomation</div>
-                                <a class="caption1 has-line-before duration-300 w-fit" href="contact.html">Contact us
-                                </a>
-                                <a class="caption1 has-line-before duration-300 w-fit pt-2" href="#!"> Career </a>
-                                <a class="caption1 has-line-before duration-300 w-fit pt-2" href="my-account.html"> My
-                                    Account</a>
-                                <a class="caption1 has-line-before duration-300 w-fit pt-2" href="order-tracking.html">
-                                    Order & Returns</a>
-                                <a class="caption1 has-line-before duration-300 w-fit pt-2" href="faqs.html">FAQs </a>
-                            </div>
-                            <div class="item flex flex-col basis-1/3">
-                                <div class="text-button-uppercase pb-3">Quick Shop</div>
-                                <a class="caption1 has-line-before duration-300 w-fit"
-                                    href="shop-breadcrumb1.html">Women</a>
-                                <a class="caption1 has-line-before duration-300 w-fit pt-2"
-                                    href="shop-breadcrumb1.html">Men </a>
-                                <a class="caption1 has-line-before duration-300 w-fit pt-2"
-                                    href="shop-breadcrumb1.html">Clothes </a>
-                                <a class="caption1 has-line-before duration-300 w-fit pt-2"
-                                    href="shop-breadcrumb1.html"> Accessories </a>
-                                <a class="caption1 has-line-before duration-300 w-fit pt-2"
-                                    href="blog-default.html">Blog </a>
-                            </div>
-                            <div class="item flex flex-col basis-1/3">
-                                <div class="text-button-uppercase pb-3">Customer Services</div>
-                                <a class="caption1 has-line-before duration-300 w-fit" href="faqs.html">FAQs </a>
-                                <a class="caption1 has-line-before duration-300 w-fit pt-2" href="faqs.html">Shipping
-                                </a>
-                                <a class="caption1 has-line-before duration-300 w-fit pt-2" href="faqs.html">Privacy
-                                    Policy</a>
-                                <a class="caption1 has-line-before duration-300 w-fit pt-2"
-                                    href="order-tracking.html">Return & Refund</a>
-                            </div>
-                        </div>
-                        <div class="newsletter basis-1/3 pl-7 max-md:basis-full max-md:pl-0">
-                            <div class="text-button-uppercase">Newletter</div>
-                            <div class="caption1 mt-3">Sign up for our newsletter and get 10% off your first purchase
-                            </div>
-                            <div class="input-block w-full h-[52px] mt-4">
-                                <form class="w-full h-full relative" action="post">
-                                    <input type="email" placeholder="Enter your e-mail"
-                                        class="caption1 w-full h-full pl-4 pr-14 rounded-xl border border-line"
-                                        required />
-                                    <button
-                                        class="w-[44px] h-[44px] bg-black flex items-center justify-center rounded-xl absolute top-1 right-1">
-                                        <i class="ph ph-arrow-right text-xl text-white"></i>
-                                    </button>
-                                </form>
-                            </div>
-                            <div class="list-social flex items-center gap-6 mt-4">
-                                <a href="https://www.facebook.com/" target="_blank">
-                                    <div class="icon-facebook text-2xl text-black"></div>
-                                </a>
-                                <a href="https://www.instagram.com/" target="_blank">
-                                    <div class="icon-instagram text-2xl text-black"></div>
-                                </a>
-                                <a href="https://www.twitter.com/" target="_blank">
-                                    <div class="icon-twitter text-2xl text-black"></div>
-                                </a>
-                                <a href="https://www.youtube.com/" target="_blank">
-                                    <div class="icon-youtube text-2xl text-black"></div>
-                                </a>
-                                <a href="https://www.pinterest.com/" target="_blank">
-                                    <div class="icon-pinterest text-2xl text-black"></div>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                  </div>
+
                 <div
                     class="footer-bottom py-3 flex items-center justify-between gap-5 max-lg:justify-center max-lg:flex-col border-t border-line">
                     <div class="left flex items-center gap-8">
                     </div>
                     <div class="right flex items-center gap-2">
-                        <div class="caption1 text-secondary">Payment:</div>
-                        <div class="payment-img">
-                            <img src="./assets/images/payment/Frame-0.png" alt="payment" class="w-9" />
-                        </div>
-                        <div class="payment-img">
-                            <img src="./assets/images/payment/Frame-1.png" alt="payment" class="w-9" />
-                        </div>
-                        <div class="payment-img">
-                            <img src="./assets/images/payment/Frame-2.png" alt="payment" class="w-9" />
-                        </div>
-                        <div class="payment-img">
-                            <img src="./assets/images/payment/Frame-3.png" alt="payment" class="w-9" />
-                        </div>
-                        <div class="payment-img">
-                            <img src="./assets/images/payment/Frame-4.png" alt="payment" class="w-9" />
-                        </div>
-                        <div class="payment-img">
-                            <img src="./assets/images/payment/Frame-5.png" alt="payment" class="w-9" />
+                        <div class="caption1 text-secondary">Social Media:</div>
+                        <div class="list-social flex items-center gap-6 mt-4">
+                            <a href="https://www.facebook.com/" target="_blank">
+                                <div class="icon-facebook text-2xl text-black"></div>
+                            </a>
+                            <a href="https://www.instagram.com/" target="_blank">
+                                <div class="icon-instagram text-2xl text-black"></div>
+                            </a>
+                            <a href="https://www.twitter.com/" target="_blank">
+                                <div class="icon-twitter text-2xl text-black"></div>
+                            </a>
+                            <a href="https://www.youtube.com/" target="_blank">
+                                <div class="icon-youtube text-2xl text-black"></div>
+                            </a>
+                            <a href="https://www.pinterest.com/" target="_blank">
+                                <div class="icon-pinterest text-2xl text-black"></div>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -1646,7 +1582,7 @@
 
     <div class="modal-cart-block">
         <div class="modal-cart-main py-6">
-            <div class="right cart-block md:w-1/2 w-full py-6 relative overflow-hidden">
+            <div class="right cart-block md:w-1 w-full py-6 relative overflow-hidden">
                 <div class="heading px-6 pb-3 flex items-center justify-between relative">
                     <div class="heading5">Shopping Cart</div>
                     <div
@@ -1659,10 +1595,6 @@
                 </div>
                 <div class="list-product px-6"></div>
                 <div class="footer-modal bg-white absolute bottom-0 left-0 w-full">
-                    <div class="items-center justify-between pt-6 px-6">
-                        <div class="heading5"></div>
-                        <div class="heading5 total-cart"></div>
-                    </div>
                     <div class="block-button text-center p-6">
                         <div class="flex items-center gap-4">
                             <a href="/cart"
@@ -2003,33 +1935,6 @@
                                 <div class="list-tag text-secondary">dress</div>
                             </div>
                         </div>
-                        <div class="list-payment mt-7">
-                            <div
-                                class="main-content lg:pt-8 pt-6 lg:pb-6 pb-4 sm:px-4 px-3 border border-line rounded-xl relative max-md:w-2/3 max-sm:w-full">
-                                <div
-                                    class="heading6 px-5 bg-white absolute -top-[14px] left-1/2 -translate-x-1/2 whitespace-nowrap">
-                                    Guranteed safe checkout</div>
-                                <div class="list grid grid-cols-6">
-                                    <div class="item flex items-center justify-center lg:px-3 px-1">
-                                        <img src="./assets/images/payment/Frame-0.png" alt="payment" class="w-full" />
-                                    </div>
-                                    <div class="item flex items-center justify-center lg:px-3 px-1">
-                                        <img src="./assets/images/payment/Frame-1.png" alt="payment" class="w-full" />
-                                    </div>
-                                    <div class="item flex items-center justify-center lg:px-3 px-1">
-                                        <img src="./assets/images/payment/Frame-2.png" alt="payment" class="w-full" />
-                                    </div>
-                                    <div class="item flex items-center justify-center lg:px-3 px-1">
-                                        <img src="./assets/images/payment/Frame-3.png" alt="payment" class="w-full" />
-                                    </div>
-                                    <div class="item flex items-center justify-center lg:px-3 px-1">
-                                        <img src="./assets/images/payment/Frame-4.png" alt="payment" class="w-full" />
-                                    </div>
-                                    <div class="item flex items-center justify-center lg:px-3 px-1">
-                                        <img src="./assets/images/payment/Frame-5.png" alt="payment" class="w-full" />
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -2041,65 +1946,91 @@
     <script src="./assets/js/swiper-bundle.min.js"></script>
     <script src="./assets/js/main.js"></script>
     <script src="./assets/js/header.js"></script>
-    <script>
-        let selectedCategory = 'All Categories';
+    <script> src ="{{ url('assets/js/product-filter.js') }}"</script>
 
-        // Toggle category menu visibility
+    <script>
+        const apiURL = "http://127.0.0.1:8000/api/products/category/vegetable"; // URL API Anda
+        let selectedCategory = ""; // Menyimpan kategori yang dipilih
+
+        // Fungsi untuk toggle menu kategori
         function toggleCategoryMenu() {
-            const menu = document.getElementById('sub-menu-category');
-            menu.classList.toggle('hidden');
+            const menu = document.getElementById("sub-menu-category");
+            menu.classList.toggle("hidden");
         }
 
-        // Select a category and update the UI
+        // Fungsi ketika kategori dipilih
         function selectCategory(category) {
             selectedCategory = category;
-            document.getElementById('selected-category').innerText = category;
-            toggleCategoryMenu();
-            fetchProductsByCategory(category);
+            document.getElementById("selected-category").innerText = category.charAt(0).toUpperCase() + category.slice(1);
+            fetchProducts(); // Ambil data produk sesuai kategori
+            toggleCategoryMenu(); // Tutup menu kategori
         }
 
-        // Handle product search
-        async function searchProducts() {
-            const query = document.getElementById('search-input').value;
-            const url = `/api/products?search=${encodeURIComponent(query)}&type=${encodeURIComponent(selectedCategory)}`;
+        // Fungsi untuk fetch produk dari API
+        async function fetchProducts() {
             try {
-                const response = await fetch(url);
-                const data = await response.json();
-
-                if (response.status === 200) {
-                    console.log(data);
-                    alert(`Success: ${data.message}`);
-                    // Implement navigation or display results
+                const response = await fetch(apiURL);
+                const result = await response.json();
+                if (result.status === 200) {
+                    displayProducts(result.data);
                 } else {
-                    alert('Failed to fetch products');
+                    console.error("Gagal mengambil data produk.");
                 }
             } catch (error) {
-                console.error('Error:', error);
+                console.error("Error fetching products:", error);
             }
         }
 
-        // Fetch products by category
-        async function fetchProductsByCategory(category) {
-            if (category === 'All Categories') {
-                category = ''; // Fetch all products
-            }
-            const url = `/api/products?type=${encodeURIComponent(category)}`;
-            try {
-                const response = await fetch(url);
-                const data = await response.json();
+        // Fungsi untuk menampilkan produk
+        function displayProducts(products) {
+            const productList = document.getElementById("product-list");
+            productList.innerHTML = ""; // Kosongkan daftar produk sebelumnya
 
-                if (response.status === 200) {
-                    console.log(data);
-                    alert(`Success: Products fetched for category ${category}`);
-                    // Implement navigation or display results
-                } else {
-                    alert('Failed to fetch products by category');
-                }
-            } catch (error) {
-                console.error('Error:', error);
+            // Filter produk berdasarkan kategori
+            const filteredProducts = selectedCategory
+                ? products.filter(product => product.type === selectedCategory)
+                : products;
+
+            if (filteredProducts.length === 0) {
+                productList.innerHTML = "<p class='col-span-3'>No products found for this category.</p>";
+                return;
             }
+
+            // Tampilkan produk dalam HTML
+            filteredProducts.forEach(product => {
+                const productHTML = `
+                    <div class="border border-gray-200 rounded-lg p-4 text-center shadow-sm">
+                        <img src="${product.product_pics[0]?.path}" alt="${product.name}" class="mb-3 mx-auto h-32 object-cover" />
+                        <h4 class="font-bold">${product.name}</h4>
+                        <p class="text-sm text-gray-600 mb-2">${product.description}</p>
+                        <p class="text-green-600 font-semibold">Rp ${parseFloat(product.price).toLocaleString()}</p>
+                    </div>
+                `;
+                productList.innerHTML += productHTML;
+            });
         }
+
+        // Fungsi untuk search produk berdasarkan nama
+        function searchProducts() {
+            const searchValue = document.getElementById("search-input").value.toLowerCase();
+            fetch(apiURL)
+                .then(response => response.json())
+                .then(result => {
+                    if (result.status === 200) {
+                        const filtered = result.data.filter(product =>
+                            product.name.toLowerCase().includes(searchValue)
+                        );
+                        displayProducts(filtered);
+                    }
+                })
+                .catch(error => console.error("Error searching products:", error));
+        }
+
+        // Fetch semua produk saat halaman pertama kali dimuat
+        fetchProducts();
     </script>
+
+
 
     @yield('js')
 </body>
